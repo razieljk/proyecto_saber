@@ -4,7 +4,8 @@ import dotenv from 'dotenv'
 import { createServer } from 'http'
 import { connectDB } from './config/db.js'
 import { iniciarSockets } from './sockets/chat.js'
-
+import swaggerUi from 'swagger-ui-express'
+import swaggerSpec from './swagger.js'
 import authRoutes from './routes/authRoutes.js'
 import usuarioRoutes from './routes/usuarioRoutes.js'
 import intercambioRoutes from './routes/intercambioRoutes.js'
@@ -20,6 +21,7 @@ const httpServer = createServer(app)
 
 app.use(cors({ origin: process.env.CLIENT_URL || '*' }))
 app.use(express.json())
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get('/api/health', (req, res) => res.json({ ok: true, servicio: 'conecta-saberes-api' }))
 
